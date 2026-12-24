@@ -1,3 +1,3 @@
 # 0.1.0
 
-Initial independent protocol/contacts implementation. Public entry points, examples, provider contracts and deterministic regressions. Existing-app adoption is deferred to explicitly authorized Milestone 2.
+Initial release of the independent Microsoft Graph transport, including account-scoped authorization, bounded responses, streaming transfers and claims-challenge handling. See the public API example and protocol contract tests.
