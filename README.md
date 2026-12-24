@@ -10,16 +10,35 @@ Graph destinations and opaque next/delta links are validated before authorizatio
 
 A complete Graph HTTP 401 Bearer `insufficient_claims` challenge is decoded from its documented base64 representation into bounded JSON claims, passed through the same account's token provider, and replayed once with the new token. Buffered request bytes and resource headers are preserved; streaming downloads replay only before yielding response data. Repeated or malformed challenges stop the flow. Streaming/preauthorized uploads never participate in claims replay. The token provider receives JSON for MSAL and retains ownership of its registered authority, account identity, refresh and any required interaction; the header's authorization URI never redirects token acquisition.
 
-Run with Dart 3.13.4 or later:
+## Installation
+
+Add the Git dependency to your application's `pubspec.yaml`:
+
+```yaml
+dependencies:
+  busystack_graph:
+    git:
+      url: https://github.com/busystack/busystack_graph.git
+      tag_pattern: v{{version}}
+    version: ^0.1.0
+```
+
+Run `dart pub get` (or `flutter pub get`) and commit the consumer lockfile.
+Use `pub get --enforce-lockfile` in CI. Dart Pub records the resolved release commit.
+
+## Development
 
 ```
 dart pub get --enforce-lockfile
+dart pub get --offline --enforce-lockfile
 dart format --output=none --set-exit-if-changed lib test example
 dart analyze
 dart test
 dart run example/main.dart
 ```
 
-The example uses a deterministic HTTP fixture and imports only public libraries. Package contract tests cover endpoint and credential isolation, immutable headers, cancellation, response bounds, streaming/backpressure, correlation/claims/throttling and uncertain uploads. See the sibling BusyCards implementation report for measured streaming memory and exact command results. BusyBox and BusyMax have not adopted this package in Milestone 1.
+The example uses a deterministic HTTP fixture and imports only public libraries. Package contract tests cover endpoint and credential isolation, immutable headers, cancellation, response bounds, streaming/backpressure, correlation/claims/throttling and uncertain uploads.
 
-Local release layout uses this package beside BusyCards and busystack_contacts. A future externally published release can replace the consumer's relative path dependency with an exact hosted version of this same package; no new package hierarchy is required. Publication is not performed here. Apache-2.0; see LICENSE and NOTICE.
+Licensed under Apache-2.0. See LICENSE and NOTICE.
+
+See [Releasing](docs/releasing.md) for the release process.
